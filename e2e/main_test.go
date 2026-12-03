@@ -5,7 +5,9 @@ import (
 	"os"
 	"testing"
 
+	discoveryvpkg "github.com/openmcp-project/extensibility-utils/pkg/discovery"
 	"github.com/openmcp-project/openmcp-operator/api/clusters/v1alpha1"
+	"github.com/openmcp-project/openmcp-testing/pkg/discovery"
 	"github.com/openmcp-project/openmcp-testing/pkg/platformservices"
 	"github.com/openmcp-project/openmcp-testing/pkg/providers"
 	"github.com/openmcp-project/openmcp-testing/pkg/setup"
@@ -54,10 +56,50 @@ func TestMain(m *testing.M) {
 				PlatformServiceConfigsDir: "platformservice-gateway",
 			},
 		},
+		Discovery: []discovery.DiscoverySetup{
+			{
+				Provider: "crossplane",
+				Discoveries: map[string]discovery.DiscoveryEntry{
+					"crossplane": {
+						Components: []discovery.ComponentInput{{
+							Version:        "v1.0.0",
+							ImageAccessURL: "ghcr.io/openmcp-project/crossplane/image:v1.0.0",
+							ChartAccessURL: "ghcr.io/openmcp-project/crossplane/helmchart:v1.0.0",
+						}},
+					},
+					"providers": {
+						Components: []discovery.ComponentInput{
+							{
+								Name:                "provider-btp",
+								Version:             "v2.3.2",
+								AdditionalResources: []discovery.ResourceInput{{Type: discoveryvpkg.TypeImage, URL: "ghcr.io/sap/crossplane-provider-btp:v2.3.2"}},
+							},
+							{
+								Name:                "provider-kubernetes",
+								Version:             "v1.4.1",
+								AdditionalResources: []discovery.ResourceInput{{Type: discoveryvpkg.TypeImage, URL: "ghcr.io/crossplane-contrib/provider-kubernetes:v1.4.1"}},
+							},
+						},
+					},
+				},
+			},
+			{
+				Provider: "flux",
+				Discoveries: map[string]discovery.DiscoveryEntry{
+					"flux": {
+						Components: []discovery.ComponentInput{{
+							Version:        "v2.0.0",
+							ImageAccessURL: "ghcr.io/openmcp-project/flux/image:v2.0.0",
+						}},
+					},
+				},
+			},
+		},
 		Extensions: []extensions.Extension{
 			&fluxcd.FluxCD{},
 		},
 	}
+
 	testenv = env.NewWithConfig(envconf.New().WithNamespace(openmcp.Namespace))
 	openmcp.Bootstrap(testenv)
 	os.Exit(testenv.Run(m))

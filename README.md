@@ -8,6 +8,7 @@ OpenMCP-testing helps to set up e2e test suites for openmcp applications. Like [
 
 * [`pkg/clusterutils`](./pkg/clusterutils/) provides functionality to interact with the different clusters of an openMCP installation
 * [`pkg/conditions`](./pkg/conditions/) provides common pre/post condition checks
+* [`pkg/discovery`](./pkg/discovery/) provides functionality to set up the environment to work with discoverable components
 * [`pkg/providers`](./pkg/providers/) provides functionality to test cluster-providers, platform-services and service-providers
 * [`pkg/resources`](./pkg/resources/) provides functionality to (batch) import and delete resources
 * [`pkg/setup`](./pkg/setup/) provides functionality to bootstrap an openmcp environment

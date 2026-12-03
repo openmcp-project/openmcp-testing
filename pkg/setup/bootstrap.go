@@ -23,6 +23,7 @@ import (
 	"github.com/openmcp-project/openmcp-testing/pkg/setup/extensions"
 
 	"github.com/openmcp-project/openmcp-testing/internal"
+	"github.com/openmcp-project/openmcp-testing/pkg/discovery"
 	"github.com/openmcp-project/openmcp-testing/pkg/providers"
 	"github.com/openmcp-project/openmcp-testing/pkg/resources"
 )
@@ -37,7 +38,10 @@ type OpenMCPSetup struct {
 	ServiceProviders []providers.ServiceProviderSetup
 	PlatformServices []platformservices.PlatformServiceSetup
 	Extensions       []extensions.Extension
-	WaitOpts         []wait.Option
+	// Discovery optionally pre-populates OCM base component and Discovery objects so a
+	// service provider's version resolver can be exercised. When empty, nothing is installed or created.
+	Discovery []discovery.DiscoverySetup
+	WaitOpts  []wait.Option
 	// ContainerdMirrors maps a registry hostname (e.g. "ghcr.io") to a mirror
 	// endpoint (e.g. "http://localhost:5000"). When set, the kind cluster config
 	// is patched so containerd routes pulls for that registry through the mirror.
@@ -77,6 +81,7 @@ func (s *OpenMCPSetup) Bootstrap(testenv env.Environment) string {
 		Setup(s.installExtensions()).
 		Setup(s.verifyEnvironment()).
 		Setup(s.installPlatformServices()).
+		Setup(s.installDiscovery()).
 		Setup(s.installServiceProviders()).
 		Finish(s.cleanup(kindConfig, operatorTemplate)).
 		Finish(envfuncs.DestroyCluster(platformClusterName))
@@ -102,6 +107,11 @@ func (s *OpenMCPSetup) cleanup(tmpFiles ...string) types.EnvFunc {
 		for _, ps := range s.PlatformServices {
 			if err := platformservices.DeletePlatformService(ctx, c, ps.Name); err != nil {
 				klog.Errorf("delete platform service failed: %v", err)
+			}
+		}
+		for _, disc := range s.Discovery {
+			if err := discovery.Delete(ctx, c, disc, disc.WaitOpts...); err != nil {
+				klog.Errorf("delete discovery failed: %v", err)
 			}
 		}
 		// delete clusters
@@ -274,6 +284,24 @@ func (s *OpenMCPSetup) installServiceProviders() env.Func {
 		for _, sp := range s.ServiceProviders {
 			if err := providers.InstallServiceProvider(ctx, c, sp); err != nil {
 				return ctx, err
+			}
+		}
+		return ctx, nil
+	}
+}
+
+func (s *OpenMCPSetup) installDiscovery() env.Func {
+	return func(ctx context.Context, c *envconf.Config) (context.Context, error) {
+		if len(s.Discovery) == 0 {
+			return ctx, nil
+		}
+		klog.Info("install discovery objects...")
+		if err := discovery.InstallOCMCRDs(ctx, c, s.WaitOpts...); err != nil {
+			return ctx, fmt.Errorf("install ocm crds: %w", err)
+		}
+		for _, d := range s.Discovery {
+			if err := discovery.SetupDiscovery(ctx, c, d); err != nil {
+				return ctx, fmt.Errorf("setup discovery for provider %q: %w", d.Provider, err)
 			}
 		}
 		return ctx, nil
