@@ -8,7 +8,7 @@ require (
 	github.com/fluxcd/kustomize-controller/api v1.10.2
 	github.com/fluxcd/source-controller/api v1.10.2
 	github.com/openmcp-project/extensibility-utils v0.5.0
-	github.com/openmcp-project/openmcp-operator/api v1.4.5
+	github.com/openmcp-project/openmcp-operator/api v1.4.6
 	github.com/stretchr/testify v1.12.1
 	k8s.io/api v0.37.3
 	k8s.io/apiextensions-apiserver v0.37.3
