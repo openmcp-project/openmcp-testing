@@ -10,7 +10,7 @@ require (
 	github.com/openmcp-project/extensibility-utils v0.5.0
 	github.com/openmcp-project/openmcp-operator/api v1.4.6
 	github.com/openmcp-project/openmcp-operator/lib v1.4.6
-	github.com/prometheus/common v0.73.1
+	github.com/prometheus/common v0.74.0
 	github.com/stretchr/testify v1.12.1
 	k8s.io/api v0.37.3
 	k8s.io/apiextensions-apiserver v0.37.3
@@ -77,7 +77,7 @@ require (
 	github.com/opencontainers/image-spec v1.1.1 // indirect
 	github.com/openmcp-project/controller-utils v0.35.0 // indirect
 	github.com/oras-project/oras-go/v3 v3.0.0 // indirect
-	github.com/pandatix/go-abnf v0.5.3 // indirect
+	github.com/pandatix/go-abnf v0.5.5 // indirect
 	github.com/pelletier/go-toml v1.9.5 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
