@@ -17,7 +17,7 @@ require (
 	k8s.io/apimachinery v0.37.3
 	k8s.io/client-go v0.37.3
 	k8s.io/klog/v2 v2.140.0
-	ocm.software/open-component-model/bindings/go v0.26.0
+	ocm.software/open-component-model/bindings/go v0.27.0
 	sigs.k8s.io/controller-runtime v0.25.3
 	sigs.k8s.io/e2e-framework v0.7.0
 	sigs.k8s.io/gateway-api v1.7.0
@@ -45,7 +45,7 @@ require (
 	github.com/fxamacker/cbor/v2 v2.10.0 // indirect
 	github.com/go-errors/errors v1.5.1 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
-	github.com/go-openapi/jsonpointer v1.0.2 // indirect
+	github.com/go-openapi/jsonpointer v1.0.3 // indirect
 	github.com/go-openapi/jsonreference v1.0.3 // indirect
 	github.com/go-openapi/swag v0.29.2 // indirect
 	github.com/go-openapi/swag/cmdutils v0.29.2 // indirect
